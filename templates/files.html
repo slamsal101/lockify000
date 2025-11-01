@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Files</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, rgba(155, 221, 255, 0.95), rgba(155, 221, 255, 0.75));
+        backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    h1 {
+        margin: 40px 0 20px 0;
+        color: #0a2e6e;
+    }
+
+    .file-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        width: 90%;
+        max-width: 800px;
+        margin-bottom: 30px;
+    }
+
+    .file-card {
+        background-color: white;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        width: 150px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .file-card:hover {
+        background-color: #00ff99;
+        color: #0a2e6e;
+    }
+
+    .file-card img {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 10px;
+    }
+
+    .file-card h2 {
+        font-size: 1em;
+        margin: 0;
+    }
+
+    .pdf-viewer-container {
+        width: 90%;
+        max-width: 900px;
+        height: 600px;
+        margin-bottom: 50px;
+        display: none; /* hidden by default */
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .pdf-viewer {
+        flex: 1;
+        width: 100%;
+        border: 1px solid #ccc;
+        border-radius: 16px;
+    }
+
+    .close-btn {
+        padding: 8px 16px;
+        background-color: #ff6666;
+        color: white;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 10px 0;
+        align-self: flex-end;
+    }
+
+    .btn-home {
+        margin-bottom: 40px;
+        display: inline-block;
+        padding: 15px 30px;
+        font-size: 1.2em;
+        color: #0a2e6e;
+        background-color: #f0f0f0;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    .btn-home:hover {
+        background-color: #00ff99;
+        color: #0a2e6e;
+    }
+</style>
+</head>
+<body>
+    <h1>Secure Files</h1>
+
+    <div class="file-list">
+        {% for file in files %}
+        <div class="file-card" onclick="openFile('{{ file.path }}')">
+            <img src="{{ url_for('static', filename='images/file.png') }}" alt="file icon">
+            <h2>{{ file.title }}</h2>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="pdf-viewer-container" id="pdfContainer">
+        <button class="close-btn" onclick="closeFile()">Close</button>
+        <iframe id="pdfViewer" class="pdf-viewer" src=""></iframe>
+    </div>
+
+    <a href="{{ url_for('home') }}" class="btn-home">Back to Home</a>
+
+<script>
+    const pdfContainer = document.getElementById('pdfContainer');
+    const pdfViewer = document.getElementById('pdfViewer');
+
+    function openFile(filePath) {
+        pdfViewer.src = "{{ url_for('static', filename='secure_files/') }}" + filePath;
+        pdfContainer.style.display = 'flex';
+        pdfContainer.scrollIntoView({behavior: "smooth"});
+    }
+
+    function closeFile() {
+        pdfViewer.src = '';
+        pdfContainer.style.display = 'none';
+    }
+</script>
+</body>
+</html>

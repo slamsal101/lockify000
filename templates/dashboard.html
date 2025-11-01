@@ -1,0 +1,221 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lockify Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ======= BACKGROUND ======= */
+    body {
+        background-color: #9bddff;
+        background-image: url('static/images/back.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        height: 100vh;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* ======= MAIN DASHBOARD BOX ======= */
+    .content-box {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 25px;
+        padding: 60px;
+        width: 95%;
+        max-width: 1000px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ======= TITLE ======= */
+    h1.page-title {
+        font-size: 56px;
+        font-weight: 800;
+        margin-bottom: 40px;
+        text-align: center;
+        color: #9bddff; /* same as background */
+        letter-spacing: 2px;
+    }
+
+    /* ======= MESSAGE TEXT ======= */
+    p.mess {
+        color: #0077ff;
+        text-align: center;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 40px;
+    }
+
+    /* ======= BUTTON BOX ======= */
+    .button-box {
+        background-color: #ffffff;
+        border-radius: 16px;
+        padding: 25px 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        width: 90%;
+        height: 180px; /* equal height for all */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .button-box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .button-box img {
+        width: 70px;
+        height: 70px;
+        object-fit: contain;
+        margin-bottom: 10px;
+    }
+
+    /* ======= BUTTONS ======= */
+    .btn {
+        width: 80%;
+        background-color: white;
+        color: #1c6dd0;
+        font-weight: 600;
+        border: 2px solid #1c6dd0;
+        border-radius: 12px;
+        padding: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+        background-color: #1c6dd0;
+        color: white;
+    }
+
+    /* ======= LOGOUT BUTTON STYLE ======= */
+    .logout-box {
+        position: absolute;
+        top: 25px;
+        right: 30px;
+        background-color: transparent;
+        text-align: center;
+    }
+
+    .logout-box img {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto 8px auto;
+    }
+
+    .logout-btn {
+        background: none;
+        border: none;
+        color: #004080;
+        font-weight: 800; /* bolder text */
+        font-size: 20px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: opacity 0.3s ease;
+    }
+
+    .logout-btn:hover {
+        opacity: 0.7;
+    }
+
+    /* ======= LAYOUT ======= */
+    .row.g-3 {
+        margin-top: 10px !important;
+    }
+
+    .col-md-6 {
+        display: flex;
+        justify-content: center;
+    }
+
+    .g-3 > * {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    @media (max-width: 768px) {
+        .content-box {
+            padding: 30px 20px;
+        }
+        h1.page-title {
+            font-size: 40px;
+        }
+        .button-box {
+            height: auto;
+        }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= LOGOUT BUTTON (TOP RIGHT) ======= -->
+  <div class="logout-box">
+    <img src="static/images/five.png" alt="Logout">
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+
+  <!-- ======= MAIN DASHBOARD ======= -->
+  <div class="content-box">
+    <div class="container text-center">
+      <h1 class="page-title">
+        <a href="/" class="text-link" style="text-decoration:none; color:#004080;">Lockify</a>
+      </h1>
+
+      {% if mess %}
+        <p class="mess">{{ mess }}</p>
+      {% endif %}
+
+      <div class="row justify-content-center g-3">
+
+        <!-- Door Access -->
+        <div class="col-md-6 col-sm-12">
+          <div class="button-box">
+            <img src="static/images/one.png" alt="Door Access">
+            <a href="/access" class="btn">Initiate Access</a>
+          </div>
+        </div>
+
+        <!-- Access List -->
+        <div class="col-md-6 col-sm-12">
+          <div class="button-box">
+            <img src="static/images/two.png" alt="Access List">
+            <a href="/accesslist" class="btn">Access List</a>
+          </div>
+        </div>
+
+        <!-- Add New User -->
+        <div class="col-md-6 col-sm-12">
+          <div class="button-box">
+            <img src="static/images/three.png" alt="Add User">
+            <a href="/adduser" class="btn">Add New User</a>
+          </div>
+        </div>
+
+        <!-- Registered Users -->
+        <div class="col-md-6 col-sm-12">
+          <div class="button-box">
+            <img src="static/images/four.png" alt="Registered Users">
+            <a href="/registeruserlist" class="btn">Registered Users</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>
